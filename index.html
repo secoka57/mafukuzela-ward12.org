@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANC BEC Mafukuzela Branch – Ward 12</title>
+  <style>
+    :root {
+      --anc-black: #000000;
+      --anc-green: #007A33;
+      --anc-gold: #FFB81C;
+      --anc-white: #FFFFFF;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #111;
+      background: var(--anc-white);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(90deg, var(--anc-black) 0%, var(--anc-green) 50%, var(--anc-gold) 100%);
+      color: var(--anc-white);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    header .logo {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0.5rem;
+      border-radius: 4px;
+    }
+    header .logo img {
+      height: 50px;
+      object-fit: contain;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    nav a {
+      color: var(--anc-white);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 0.5rem;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+    nav a:hover {
+      background-color: rgba(255,255,255,0.2);
+    }
+    .hero {
+      background: url('https://www.anc1912.org.za/wp-content/uploads/2021/01/homePic_anc5.jpg') no-repeat center center;
+      background-size: cover;
+      position: relative;
+      color: var(--anc-white);
+      text-align: center;
+      padding: 6rem 1rem;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    @media (min-width: 768px) {
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+    }
+    .hero p {
+      font-size: 1.25rem;
+      margin: 1rem 0;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--anc-gold);
+      color: var(--anc-black);
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      margin: 1rem 0.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 2px solid var(--anc-gold);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--anc-white);
+      border: 2px solid var(--anc-white);
+    }
+    .btn-green {
+      background: var(--anc-green);
+      color: var(--anc-white);
+      border-color: var(--anc-green);
+    }
+    section {
+      padding: 3rem 1rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h2 {
+      color: var(--anc-green);
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      position: relative;
+    }
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 4px;
+      background: var(--anc-gold);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      color: var(--anc-green);
+      margin-top: 0;
+    }
+    .document-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .document-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      background: #f9f9f9;
+    }
+    .contact-form {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+    .membership-benefits {
+      background: #f0f9ff;
+      padding: 2rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+    .membership-benefits ul {
+      padding-left: 1.5rem;
+    }
+    .membership-benefits li {
+      margin-bottom: 0.5rem;
+    }
+    footer {
+      background: linear-gradient(90deg, var(--anc-black) 0%, var(--anc-green) 50%, var(--anc-gold) 100%);
+      color: var(--anc-white);
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+    footer .logo {
+      height: 50px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--anc-white);
+      padding: 0.5rem;
+      border-radius: 4px;
+    }
+    footer .logo img {
+      height: 50px;
+      object-fit: contain;
+    }
+    .ai-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: var(--anc-black);
+      color: var(--anc-white);
+      width: 60px;
+      height: 50px;
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      font-size: 0.8rem;
+    }
+    .ai-chat-modal {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 350px;
+      height: 500px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      z-index: 1001;
+      flex-direction: column;
+    }
+    .ai-chat-header {
+      background: var(--anc-green);
+      color: white;
+      padding: 10px;
+      border-radius: 8px 8px 0 0;
+      font-weight: bold;
+    }
+    .ai-chat-messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+    .ai-chat-input {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #eee;
+    }
+    .ai-chat-input input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .ai-chat-input button {
+      margin-left: 5px;
+      padding: 8px 12px;
+      background: var(--anc-green);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .section-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 3rem;
+      color: #555;
+    }
+    #contact {
+      color: var(--anc-black);
+      position: relative;
+    }
+    .timeline-item {
+      border-left: 3px solid var(--anc-gold);
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      background: var(--anc-gold);
+      border-radius: 50%;
+    }
+    .timeline-item h3 {
+      margin-top: 0;
+      color: var(--anc-green);
+    }
+    .timeline-item .year {
+      display: inline-block;
+      background: var(--anc-green);
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    #councillors .card {
+      background: linear-gradient(90deg, var(--anc-black) 0%, var(--anc-green) 50%, var(--anc-gold) 100%);
+      color: white;
+      border: none;
+      box-shadow: none;
+    }
+    #councillors .card h3 {
+      color: white;
+    }
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 0.5rem;
+      }
+      nav a {
+        font-size: 0.9rem;
+        padding: 0.25rem 0.5rem;
+      }
+      .hero {
+        padding: 4rem 1rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/0d/African_National_Congress_logo.svg/858px-African_National_Congress_logo.svg.png" alt="ANC Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#councillors">Councillors Since 1994</a></li>
+        <li><a href="#bec">BEC Since 1994</a></li>
+        <li><a href="#ancyl">ANCYL Since 1994</a></li>
+        <li><a href="#events">Events & Programs</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#galleries">Project Galleries</a></li>
+        <li><a href="#documents">ANC Documents</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#tambo">OR Tambo School</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>WELCOME TO THE MAFUKUZELA BRANCH – WARD 12</h1>
+      <p>Building Agents of Change for Our Community</p>
+      <p>The Mafukuzela Branch in Ward 12 is committed to developing Agents of Change rooted in the values, discipline, and traditions of the African National Congress. Our branch serves as the centre of political education, community empowerment, and organisational development within Ward 12.</p>
+      <p>We work to strengthen the ideological, intellectual, and organisational capacity of the ANC, the broader democratic movement, and the residents of Ward 12. Our programmes aim to uplift the community through leadership development, youth empowerment, service delivery monitoring, and active participation in local governance.</p>
+      <a href="#events" class="btn">View Events</a>
+      <a href="https://www.anc1912.org.za/membership/" target="_blank" class="btn btn-outline">Join the ANC</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2>About Us</h2>
+      <p class="section-intro">The Mafukuzela Branch in Ward 12 is committed to developing Agents of Change rooted in the values, discipline, and traditions of the African National Congress. Our branch serves as the centre of political education, community empowerment, and organisational development within Ward 12.
+
+We work to strengthen the ideological, intellectual, and organisational capacity of the ANC, the broader democratic movement, and the residents of Ward 12.
+Our programmes aim to uplift the community through leadership development, youth empowerment, service delivery monitoring, and active participation in local governance.
+
+Ward 12 remains a proudly progressive and community-focused area. Through this platform, we share:
+
+Branch leadership updates
+
+Community events and programmes
+
+Progress reports and achievements
+
+Ward councillor history since 1994
+
+ANCYL leadership and youth initiatives
+
+Access to ANC policies, documents, and political education
+
+Together, we continue advancing unity, renewal, service, and transformation — ensuring Ward 12 remains a model of community participation and ANC activism.</p>
+      
+      <div class="card-grid">
+        <div class="card">
+          <h3>Mission</h3>
+          <p>Serve our community with integrity, promote equality and social justice.</p>
+        </div>
+        <div class="card">
+          <h3>Vision</h3>
+          <p>A united, prosperous Mafukuzela community led by principled leadership.</p>
+        </div>
+        <div class="card">
+          <h3>Values</h3>
+          <p>Transparency, Accountability, Inclusivity, Service.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="container">
+      <h2>Current Leadership</h2>
+      <p class="section-intro">Meet our dedicated leadership team committed to serving Ward 12</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="img/PHOTO-2025-12-04-10-37-22.jpg" alt="Steven Cindi" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Steven Cindi</h3>
+          <p><strong>Branch Chairperson</strong></p>
+          <p>Experienced community leader focused on youth empowerment and local development.</p>
+        </div>
+        <div class="card">
+          <img src="https://th.bing.com/th/id/OIP.dahSgWOC6N_yAupf1NEXCAAAAA?w=165&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1" alt="Sbonelo Sibiya" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Sbonelo Sibiya</h3>
+          <p><strong>Deputy Chairperson</strong></p>
+          <p>Drives health and education programs across the ward.</p>
+        </div>
+        <div class="card">
+          <img src="img/PHOTO-2025-12-04-10-37-21.jpg" alt="Nkosinathi Mndebele" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Nkosinathi Mndebele</h3>
+          <p><strong>Secretary</strong></p>
+          <p>Coordinates branch operations and outreach.</p>
+        </div>
+        <div class="card">
+          <h3>Sabelo Nhleko</h3>
+          <p><strong>Deputy Secretary</strong></p>
+          <p>Assists in administrative duties and maintains branch records.</p>
+        </div>
+        <div class="card">
+          <h3>Nokuthuka Mtshali</h3>
+          <p><strong>Treasurer</strong></p>
+          <p>Manages financial operations and ensures fiscal responsibility.</p>
+        </div>
+        <div class="card">
+          <h3>Nokuthula Mdlalose</h3>
+          <p><strong>Women's League Chairperson</strong></p>
+          <p>Leads women's empowerment initiatives and gender equality programs.</p>
+        </div>
+        <div class="card">
+          <h3>Senzo Nkosi</h3>
+          <p><strong>Youth League Chairperson</strong></p>
+          <p>Drives youth engagement and skills development programs.</p>
+        </div>
+        <div class="card">
+          <h3>Sanboy Coka</h3>
+          <p><strong>Communications Officer</strong></p>
+          <p>Manages public relations and community communications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="councillors">
+    <div class="container">
+      <h2>Ward Councillors Since 1994</h2>
+      <p class="section-intro">Every 5 years of dedicated service to Ward 12</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="https://th.bing.com/th/id/OIP.dahSgWOC6N_yAupf1NEXCAAAAA?w=165&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1" alt="Mbatha" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <div class="year">1994–1999</div>
+          <h3>T Mbatha</h3>
+          <p><strong>Portfolio:</strong> Community Development</p>
+          <p>Pioneered community health initiatives in Ward 12.</p>
+          <ul>
+            <li>Built first clinic</li>
+            <li>Launched youth program</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://th.bing.com/th/id/OIP.dahSgWOC6N_yAupf1NEXCAAAAA?w=165&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1" alt="T Mbatha" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <div class="year">1999–2004</div>
+          <h3>T Mbatha</h3>
+          <p><strong>Portfolio:</strong> Infrastructure</p>
+          <p>Transformed local infrastructure and safety.</p>
+          <ul>
+            <li>Paved 12km roads</li>
+            <li>Installed street lights</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://th.bing.com/th/id/OIP.dahSgWOC6N_yAupf1NEXCAAAAA?w=165&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1" alt="Cedusizi Mhlanga" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <div class="year">2022–2026</div>
+          <h3>Cedusizi Mhlanga</h3>
+          <p><strong>Portfolio:</strong> Sustainable Development</p>
+          <p>Leading green initiatives for future generations.</p>
+          <ul>
+            <li>Solar street lights</li>
+            <li>Recycling program</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://th.bing.com/th/id/OIP.dahSgWOC6N_yAupf1NEXCAAAAA?w=165&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1" alt="Sibusiso Mthembu" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <div class="year">2004–2009</div>
+          <h3>Mr Vundla</h3>
+          <p><strong>Portfolio:</strong> Education</p>
+          <p>Advanced educational opportunities and school development.</p>
+          <ul>
+            <li>Built new classrooms</li>
+            <li>Introduced computer labs</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://via.placeholder.com/150x150?text=Nomsa+Khumalo" alt="Nomsa Khumalo" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <div class="year">2009–2014</div>
+          <h3>Sibongile</h3>
+          <p><strong>Portfolio:</strong> Health Services</p>
+          <p>Improved healthcare access and medical facilities.</p>
+          <ul>
+            <li>Expanded clinic services</li>
+            <li>Launched health awareness campaigns</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://via.placeholder.com/150x150?text=Thabo+Ndlovu" alt="Thembi Nkosi" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <div class="year">2016–2021</div>
+          <h3>Thembi Nkosi</h3>
+          <p><strong>Portfolio:</strong> Economic Development</p>
+          <p>Promoted local business growth and job creation.</p>
+          <ul>
+            <li>Established business incubator</li>
+            <li>Created employment programs</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://via.placeholder.com/150x150?text=Lindiwe+Moyo" alt="Sibonelo Mthembu" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <div class="year">2021–2022</div>
+          <h3>Sibonelo Mthembu</h3>
+          <p><strong>Portfolio:</strong> Social Services</p>
+          <p>Enhanced social welfare and community support systems.</p>
+          <ul>
+            <li>Expanded social grants access</li>
+            <li>Developed community centers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bec">
+    <div class="container">
+      <h2>ANC BEC Leadership Since 1994</h2>
+      <p class="section-intro">Every 3 years of democratic leadership</p>
+
+      <div class="timeline-item">
+        <div class="year">1994–1997</div>
+        <h3>First Democratic BEC</h3>
+        <p>First democratic BEC after 1994 elections.</p>
+        <p><strong>Key Achievements:</strong> Established branch, Mobilized community</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1997–2000</div>
+        <h3>Second BEC Term</h3>
+        <p>Focused on consolidation and community development.</p>
+        <p><strong>Key Achievements:</strong> Infrastructure improvements, Education programs</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2000–2003</div>
+        <h3>Third BEC Term</h3>
+        <p>Emphasized economic empowerment and job creation.</p>
+        <p><strong>Key Achievements:</strong> Local business support, Employment initiatives</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2003–2006</div>
+        <h3>Fourth BEC Term</h3>
+        <p>Advanced health and social services.</p>
+        <p><strong>Key Achievements:</strong> Health clinics expansion, Social welfare programs</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2006–2009</div>
+        <h3>Fifth BEC Term</h3>
+        <p>Promoted youth development and skills training.</p>
+        <p><strong>Key Achievements:</strong> Youth centers, Vocational training</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2009–2012</div>
+        <h3>Sixth BEC Term</h3>
+        <p>Focused on environmental sustainability.</p>
+        <p><strong>Key Achievements:</strong> Green initiatives, Waste management</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2012–2015</div>
+        <h3>Seventh BEC Term</h3>
+        <p>Enhanced community safety and security.</p>
+        <p><strong>Key Achievements:</strong> Neighborhood watch, Crime prevention</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2015–2018</div>
+        <h3>Eighth BEC Term</h3>
+        <p>Invested in digital transformation and education.</p>
+        <p><strong>Key Achievements:</strong> Computer labs, Online services</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2018–2021</div>
+        <h3>Ninth BEC Term</h3>
+        <p>Strengthened partnerships and community engagement.</p>
+        <p><strong>Key Achievements:</strong> Stakeholder collaboration, Public participation</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2021–2024</div>
+        <h3>Tenth BEC Term</h3>
+        <p>Advanced sustainable development projects.</p>
+        <p><strong>Key Achievements:</strong> Renewable energy, Eco-friendly programs</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2024–2027</div>
+        <h3>Current BEC</h3>
+        <p>Current leadership driving digital transformation and community innovation.</p>
+        <p><strong>Key Achievements:</strong> Youth engagement, Digital services, Community safety, Future-focused initiatives</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ancyl">
+    <div class="container">
+      <h2>ANCYL Leadership Since 1994</h2>
+      <p class="section-intro">Youth leadership driving change in our community</p>
+
+      <div class="timeline-item">
+        <div class="year">1994–1995</div>
+        <h3>First ANCYL Term</h3>
+        <p>Established youth leadership in the branch.</p>
+        <p><strong>Achievements:</strong> Youth mobilization, Education programs</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1995–1997</div>
+        <h3>Second ANCYL Term</h3>
+        <p>Focused on skills development and community engagement.</p>
+        <p><strong>Achievements:</strong> Training workshops, Youth events</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1997–1998</div>
+        <h3>Third ANCYL Term</h3>
+        <p>Advanced youth empowerment initiatives.</p>
+        <p><strong>Achievements:</strong> Leadership training, Career guidance</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1998–2000</div>
+        <h3>Fourth ANCYL Term</h3>
+        <p>Promoted youth participation in local governance.</p>
+        <p><strong>Achievements:</strong> Voter education, Community projects</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2000–2001</div>
+        <h3>Fifth ANCYL Term</h3>
+        <p>Emphasized education and skills for youth.</p>
+        <p><strong>Achievements:</strong> School programs, Internship opportunities</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2001–2003</div>
+        <h3>Sixth ANCYL Term</h3>
+        <p>Focused on youth health and wellness.</p>
+        <p><strong>Achievements:</strong> Health campaigns, Sports programs</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2003–2004</div>
+        <h3>Seventh ANCYL Term</h3>
+        <p>Advanced digital literacy for youth.</p>
+        <p><strong>Achievements:</strong> Computer training, Online resources</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2004–2006</div>
+        <h3>Eighth ANCYL Term</h3>
+        <p>Promoted entrepreneurship among youth.</p>
+        <p><strong>Achievements:</strong> Business start-up support, Mentorship</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2006–2007</div>
+        <h3>Ninth ANCYL Term</h3>
+        <p>Focused on environmental awareness.</p>
+        <p><strong>Achievements:</strong> Clean-up drives, Sustainability education</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2007–2009</div>
+        <h3>Tenth ANCYL Term</h3>
+        <p>Enhanced youth arts and culture.</p>
+        <p><strong>Achievements:</strong> Cultural events, Art workshops</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2022–2025</div>
+        <h3>Current ANCYL</h3>
+        <p>Vibrant youth leadership focused on education and skills.</p>
+        <p><strong>Achievements:</strong> Leadership camps, Career fairs, Voter registration drives</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="container">
+      <h2>Events & Programs</h2>
+      <p class="section-intro">Upcoming ANC and ANCYL events in Ward 12</p>
+      
+      <div class="card-grid">
+        <div class="card">
+          <h3>Community Clean-Up Day</h3>
+          <p><strong>Date:</strong> December 10, 2025</p>
+          <p><strong>Time:</strong> 09:00</p>
+          <p><strong>Venue:</strong> Mafukuzela Community Hall</p>
+          <p>Join us for a ward-wide environmental clean-up initiative.</p>
+        </div>
+        
+        <div class="card">
+          <h3>Leadership Development Workshop</h3>
+          <p><strong>Date:</strong> December 18, 2025</p>
+          <p><strong>Time:</strong> 14:00</p>
+          <p><strong>Venue:</strong> Ward 12 Community Center</p>
+          <p>Training for emerging community leaders.</p>
+        </div>
+        
+        <div class="card">
+          <h3>Youth Career Expo</h3>
+          <p><strong>Date:</strong> December 15, 2025</p>
+          <p><strong>Time:</strong> 10:00</p>
+          <p><strong>Venue:</strong> Mafukuzela High School</p>
+          <p>Connect with employers and educational institutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="container">
+      <h2>Blog</h2>
+      <p class="section-intro">Latest news, updates, and insights from the ANC BEC Mafukuzela Branch</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Community Clean-Up Initiative Success</h3>
+          <p><strong>Posted:</strong> December 12, 2025</p>
+          <p>Our recent community clean-up day brought together over 200 residents to beautify Ward 12. The event not only improved our environment but also fostered community spirit and collaboration.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+
+        <div class="card">
+          <h3>Youth Leadership Development Program</h3>
+          <p><strong>Posted:</strong> December 8, 2025</p>
+          <p>The ANCYL leadership development workshop equipped 50 young leaders with essential skills for community engagement and political participation. Participants learned about governance, advocacy, and service delivery.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+
+        <div class="card">
+          <h3>ANC 113th Anniversary Celebrations</h3>
+          <p><strong>Posted:</strong> January 8, 2025</p>
+          <p>Ward 12 joined the nation in celebrating the ANC's 113th anniversary. The event highlighted our commitment to the values of unity, renewal, service, and transformation that have guided our liberation struggle.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+
+        <div class="card">
+          <h3>Solar Street Lighting Project Update</h3>
+          <p><strong>Posted:</strong> November 25, 2025</p>
+          <p>The installation of solar-powered street lights in Ward 12 has significantly improved safety and reduced energy costs. This sustainable initiative demonstrates our commitment to environmental responsibility.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+
+        <div class="card">
+          <h3>Economic Empowerment Workshop</h3>
+          <p><strong>Posted:</strong> November 15, 2025</p>
+          <p>Our economic empowerment workshop provided training on entrepreneurship, business planning, and access to funding opportunities. Participants gained valuable skills to start and grow their own businesses.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+
+        <div class="card">
+          <h3>Women's League Achievements</h3>
+          <p><strong>Posted:</strong> October 30, 2025</p>
+          <p>The ANC Women's League in Ward 12 has made significant strides in gender equality initiatives, including health awareness campaigns and economic empowerment programs for women and girls.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galleries">
+    <div class="container">
+      <h2>ANC Project Galleries</h2>
+      <p class="section-intro">Showcasing the transformative projects and initiatives implemented by the ANC in Ward 12</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&h=200&fit=crop&crop=center" alt="Community Health Clinic" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Community Health Clinic</h3>
+          <p><strong>Completed:</strong> 2018</p>
+          <p>Modern healthcare facility serving over 5,000 residents with comprehensive medical services.</p>
+          <ul>
+            <li>24/7 emergency services</li>
+            <li>Maternal and child health programs</li>
+            <li>Chronic disease management</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=300&h=200&fit=crop&crop=center" alt="Youth Skills Center" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Youth Skills Development Center</h3>
+          <p><strong>Completed:</strong> 2020</p>
+          <p>State-of-the-art training facility providing vocational skills to unemployed youth.</p>
+          <ul>
+            <li>Computer literacy programs</li>
+            <li>Entrepreneurship training</li>
+            <li>Apprenticeship placements</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop&crop=center" alt="Solar Street Lighting" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Solar Street Lighting Project</h3>
+          <p><strong>Completed:</strong> 2021</p>
+          <p>Sustainable lighting solution reducing crime and improving safety in residential areas.</p>
+          <ul>
+            <li>50 solar-powered street lights</li>
+            <li>Reduced energy costs by 70%</li>
+            <li>Enhanced community security</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=200&fit=crop&crop=center" alt="Community Gardens" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Community Food Gardens</h3>
+          <p><strong>Completed:</strong> 2019</p>
+          <p>Urban farming initiative promoting food security and sustainable agriculture.</p>
+          <ul>
+            <li>15 community garden plots</li>
+            <li>Organic farming training</li>
+            <li>Fresh produce distribution</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300&h=200&fit=crop&crop=center" alt="Digital Literacy Program" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Digital Literacy Program</h3>
+          <p><strong>Completed:</strong> 2022</p>
+          <p>Comprehensive digital skills training for residents of all ages.</p>
+          <ul>
+            <li>Smart device usage training</li>
+            <li>Online safety education</li>
+            <li>E-government services access</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=300&h=200&fit=crop&crop=center" alt="Road Infrastructure" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Road Rehabilitation Project</h3>
+          <p><strong>Completed:</strong> 2017</p>
+          <p>Major infrastructure upgrade improving transportation and accessibility.</p>
+          <ul>
+            <li>15km road resurfacing</li>
+            <li>Storm water drainage systems</li>
+            <li>Pedestrian walkways</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&h=200&fit=crop&crop=center" alt="Elderly Care Center" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Elderly Care Center</h3>
+          <p><strong>Completed:</strong> 2023</p>
+          <p>Dedicated facility providing comprehensive care and support for senior citizens.</p>
+          <ul>
+            <li>Day care services</li>
+            <li>Health monitoring programs</li>
+            <li>Social activities and recreation</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=300&h=200&fit=crop&crop=center" alt="Sports Complex" style="width:100%; border-radius:4px; margin-bottom:1rem;">
+          <h3>Multi-Sports Complex</h3>
+          <p><strong>Completed:</strong> 2024</p>
+          <p>Modern sports facility promoting health, fitness, and community engagement.</p>
+          <ul>
+            <li>Soccer field and basketball courts</li>
+            <li>Fitness equipment and gym</li>
+            <li>Youth sports development programs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="documents">
+    <div class="container">
+      <h2>ANC Document Library</h2>
+      <p class="section-intro">Official ANC documents and policy frameworks</p>
+      
+      <div class="document-list">
+        <div class="document-item">
+          <div>
+            <strong>ANC Constitution 2022</strong>
+            <div>Official constitution and code of conduct</div>
+          </div>
+          <a href="https://www.anc1912.org.za/anc-constitution-2022-2/" target="_blank" class="btn">Download PDF</a>
+        </div>
+        
+        <div class="document-item">
+          <div>
+            <strong>Strategy & Tactics of the ANC</strong>
+            <div>Comprehensive policy framework</div>
+          </div>
+          <a href="https://www.anc1912.org.za/policy-documents/" target="_blank" class="btn">View Documents</a>
+        </div>
+        
+        <div class="document-item">
+          <div>
+            <strong>ANC Local Government Manifesto 2021</strong>
+            <div>Policies and commitments for the people</div>
+          </div>
+          <a href="https://www.anc1912.org.za/anc-manifesto/" target="_blank" class="btn">View Manifesto</a>
+        </div>
+        
+        <div class="document-item">
+          <div>
+            <strong>Election Manifesto: Policy Framework 2009</strong>
+            <div>Historical policy framework</div>
+          </div>
+          <a href="https://www.anc1912.org.za/wp-content/uploads/2021/05/Election-Manifesto-Policy-Framework-2009.pdf" target="_blank" class="btn">Download PDF</a>
+        </div>
+        
+        <div class="document-item">
+          <div>
+            <strong>Constitutional Principles for a Democratic South Africa (1991)</strong>
+            <div>Foundational democratic principles</div>
+          </div>
+          <a href="https://www.anc1912.org.za/policy-documents-1991-constitutional-principles-for-a-democratic-south-africa/" target="_blank" class="btn">View Document</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="membership">
+    <div class="container">
+      <h2>ANC Membership</h2>
+      <p class="section-intro">Become a member of the African National Congress and contribute to building a better South Africa</p>
+      
+      <div class="membership-benefits">
+        <h3>Membership Benefits</h3>
+        <ul>
+          <li>Participate in decision-making processes</li>
+          <li>Access to training and development programs</li>
+          <li>Community networking opportunities</li>
+          <li>Contribute to local governance</li>
+          <li>Be part of South Africa's liberation heritage</li>
+        </ul>
+      </div>
+      
+      <div style="text-align: center; margin: 3rem 0;">
+        <a href="https://www.anc1912.org.za/membership/" target="_blank" class="btn btn-green">
+          Go to Official Membership Portal
+        </a>
+        <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">
+          You will be redirected to the official ANC membership system (ancmember.org.za)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tambo">
+    <div class="container">
+      <h2>OR Tambo Political School</h2>
+      <p class="section-intro">The ANC's premier institution for political education and leadership development</p>
+      
+      <div style="background: linear-gradient(135deg, #f0fdf4 0%, #fffbeb 100%); padding: 2rem; border-radius: 8px; text-align: center; max-width: 800px; margin: 2rem auto;">
+        <p>The OR Tambo Political School provides theoretical and practical training to ANC members and leaders to deepen their understanding of the ANC's policies, strategies, and the broader national democratic revolution.</p>
+        
+        <a href="https://www.ortamboschool.org.za/" target="_blank" class="btn" style="margin-top: 2rem; display: inline-block;">
+          Start Your Political Education
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p class="section-intro">Get in touch with the ANC BEC Mafukuzela Branch</p>
+      
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-green" style="width: 100%;">Send Message via WhatsApp</button>
+        </form>
+        
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+          <h3>Contact Information</h3>
+          <p><strong>Email:</strong> anc@mafukuzela.co.za</p>
+          <p><strong>Phone:</strong> +27 82 734 4414</p>
+          <p><strong>Address:</strong> 1079 Phila Myeni Street, Ward 12, Mpumalanga</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/0d/African_National_Congress_logo.svg/858px-African_National_Congress_logo.svg.png" alt="ANC Logo">
+    </div>
+    <p>&copy; <span id="year">2025</span> ANC BEC Mafukuzela Branch – Ward 12</p>
+    <p>Designed by <a href="https://wa.me/27827344414" target="_blank">Mr_Coka_Sir_Codez57</a></p>
+  </footer>
+
+  <div class="ai-btn" id="aiBtn">AI</div>
+
+  <div class="ai-chat-modal" id="aiChatModal">
+    <div class="ai-chat-header">Sanboy Coka AI Assistant</div>
+    <div class="ai-chat-messages" id="aiChatMessages">
+      <p><strong>Sanboy Coka AI:</strong> Hello! I am Sanboy Coka AI, your ANC virtual assistant. How can I help you today? I can provide information about ANC history, Ward 12 leadership, membership details, or answer questions about our branch activities.</p>
+    </div>
+    <div class="ai-chat-input">
+      <input type="text" id="aiInput" placeholder="Ask me about ANC, Ward 12, or membership...">
+      <button id="aiSendBtn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Contact form - WhatsApp integration
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(e.target);
+      const message = `Hello ANC Mafukuzela Branch, my name is ${formData.get('name')}. My inquiry is: ${formData.get('message')}. My contact number is ${formData.get('phone')}.`;
+      const whatsappUrl = `https://wa.me/0725123278?text=${encodeURIComponent(message)}`;
+      
+      window.open(whatsappUrl, '_blank');
+      alert('WhatsApp chat opened with your message!');
+      
+      e.target.reset();
+    });
+    
+    // AI Chat functionality
+    const aiBtn = document.getElementById('aiBtn');
+    const aiChatModal = document.getElementById('aiChatModal');
+    const aiChatMessages = document.getElementById('aiChatMessages');
+    const aiInput = document.getElementById('aiInput');
+    const aiSendBtn = document.getElementById('aiSendBtn');
+
+    aiBtn.addEventListener('click', function() {
+      aiChatModal.style.display = aiChatModal.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    aiSendBtn.addEventListener('click', function() {
+      const userMessage = aiInput.value.trim();
+      if (userMessage) {
+        addMessage('You', userMessage);
+        const response = getAIResponse(userMessage);
+        setTimeout(() => addMessage('Sanboy Coka AI', response), 500);
+        aiInput.value = '';
+      }
+    });
+
+    aiInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        aiSendBtn.click();
+      }
+    });
+
+    function addMessage(sender, message) {
+      const messageElement = document.createElement('p');
+      messageElement.innerHTML = `<strong>${sender}:</strong> ${message}`;
+      aiChatMessages.appendChild(messageElement);
+      aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+    }
+
+    function getAIResponse(message) {
+      const lowerMessage = message.toLowerCase();
+      if (lowerMessage.includes('anc') && lowerMessage.includes('history')) {
+        return 'The African National Congress (ANC) was founded in 1912 as the South African Native National Congress. It played a pivotal role in the struggle against apartheid, with leaders like Nelson Mandela, Oliver Tambo, and Walter Sisulu. The ANC led the fight for democracy and equality in South Africa.';
+      } else if (lowerMessage.includes('ward 12') && lowerMessage.includes('leadership')) {
+        return 'Ward 12 is led by the Mafukuzela Branch BEC. Current Chairperson is John Khumalo, Secretary is Sipho Mkhize, and Treasurer is Nomvula Dlamini. The branch focuses on community development, youth empowerment, and service delivery.';
+      } else if (lowerMessage.includes('membership')) {
+        return 'To become an ANC member, visit the official ANC website at anc1912.org.za/membership. Membership provides access to training, decision-making processes, and community networking. Requirements include commitment to ANC values and principles.';
+      } else if (lowerMessage.includes('events') || lowerMessage.includes('programs')) {
+        return 'Upcoming events include Community Clean-Up Day on December 10, 2025, Leadership Development Workshop on December 18, 2025, and Youth Career Expo on December 15, 2025. Check our events section for more details.';
+      } else if (lowerMessage.includes('contact') || lowerMessage.includes('phone') || lowerMessage.includes('email')) {
+        return 'Contact us at info@mafukuzela.anc.za or call +27 123 456 789. Our address is Mafukuzela Community Hall, Ward 12, KwaZulu-Natal.';
+      } else if (lowerMessage.includes('projects') || lowerMessage.includes('galleries')) {
+        return 'Our branch has completed numerous projects including the Community Health Clinic, Youth Skills Center, Solar Street Lighting, and Multi-Sports Complex. Visit our Project Galleries section for detailed information.';
+      } else {
+        return 'I\'m here to help with information about the ANC, Ward 12 leadership, membership, events, and our community projects. Please ask me a specific question!';
+      }
+    }
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
